@@ -1,0 +1,85 @@
+# English strings for the module's own screen.
+#
+# The default language: anything missing from another catalog falls back here,
+# and anything missing here renders as its own key — visible enough to notice.
+#
+# `[module]` is different: the *host* reads it for the card and the tab, and
+# English falls back to limen.toml — which is why it is in uk.toml and not here.
+
+[ui]
+title = "Password Hashes"
+subtitle = "How a stored password hash was made, whether a password is its, and new hashes to store. Worked out on this machine; nothing is kept or sent."
+task = "What to do"
+stored = "Stored hash"
+stored_hint = "$argon2id$…, $2b$…, $6$…, pbkdf2_sha256$…"
+password = "Password"
+identify = "Identify"
+check = "Check"
+make = "Make"
+clear = "Clear"
+no_hash = "Paste a stored hash first."
+no_password = "Type the password first."
+
+# What the screen can be used for — the choices of the first dropdown.
+[task]
+identify = "Identify a hash"
+check = "Check a password"
+make = "Make a hash"
+
+[make]
+scheme = "Scheme"
+memory = "Memory, MiB"
+passes = "Passes"
+lanes = "Lanes"
+cost = "Cost (each step doubles the work)"
+cost_scrypt = "Cost, as a power of two (17 is 128 MiB)"
+iterations = "Iterations"
+rounds = "Rounds"
+no_settings = "This scheme is made with its recommended settings."
+not_a_number = "Not a whole number: {what}."
+out_of_range = "A setting is out of range —"
+
+[result]
+unknown = "This is not a password hash in any format known here."
+unknown_hint = "Known: Argon2, scrypt, yescrypt, bcrypt, PBKDF2 (PHC, Django, passlib), SHA-512, SHA-256 and MD5 crypt, and NTLM."
+matches = "Matches: this is the password the hash was made from."
+differs = "Does not match: this is not the password the hash was made from."
+differs_ambiguous = "Does not match as NTLM. Thirty-two hex digits could also be a plain MD5, which is not a password hash and is not checked here."
+read_only = "{what} in this format is read here, and not checked."
+too_costly = "Not run: the hash's settings ask for more than this module will run ({why})."
+malformed = "Not checked: this names a scheme and is not a well-formed hash of it ({why})."
+made = "Made with {what}."
+made_hint = "A new random salt each time: the same password gives a different hash on every press, and each of them checks."
+hash = "Hash"
+copy = "Copy"
+ambiguous = "Thirty-two hex digits say nothing about how they were made. Taken here for NTLM; a plain MD5 looks the same."
+setting = "Setting"
+value = "Value"
+
+# How far a scheme can be trusted with a password today.
+[standing]
+good = "A sound choice today: each guess costs an attacker real time or memory."
+acceptable = "Acceptable, if the iteration count is high: it is cheap to attack on graphics cards."
+dated = "Dated: not broken, and no longer what anybody should choose."
+weak = "Weak: fast to guess against. A password stored this way is not protected."
+
+# The settings a stored hash carries.
+[setting]
+format = "Format"
+memory = "Memory"
+passes = "Passes"
+lanes = "Lanes"
+version = "Version"
+salt = "Salt"
+salt_chars = "Salt, characters"
+hash = "Hash length"
+cost = "Cost"
+block = "Block size"
+iterations = "Iterations"
+rounds = "Rounds"
+
+# Passing notices, said in the corner.
+[notice]
+copied = "The hash was copied to the clipboard."
+no_clipboard = "Nothing was copied: no clipboard tool is available."
+gone = "That hash is no longer on the screen — make it again."

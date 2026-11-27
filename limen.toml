@@ -1,0 +1,31 @@
+[module]
+name = "password-hash"
+display_name = "Password Hashes"
+description = "Says how a stored password hash was made, checks a password against it, and makes new ones — Argon2, scrypt, bcrypt, PBKDF2, yescrypt and the older crypt formats. It does not guess passwords."
+version = "0.1.0"
+language = "native"
+entry = "password_hash"
+abi = "native"
+authors = ["Limen"]
+repo = "CRC-BARRACUDA/limen-password-hash"
+tags = ["limen", "barracuda", "security", "password", "hash", "local"]
+
+[provides]
+capabilities = ["password.hash"]
+
+[permissions]
+# Copying a hash that was made: on Linux and macOS the clipboard is reached
+# through the desktop's own tool (wl-copy, xclip, xsel; pbcopy). Nothing else
+# is spawned.
+subprocess = true
+
+# Deliberately NOT here:
+#
+#   filesystem — no file is read or written. A hash and a password are typed
+#     or pasted in; nothing is loaded from disk, and there is no word list.
+#
+#   network — everything is worked out on this machine. A password or a hash
+#     given to this module goes nowhere.
+#
+#   secrets — nothing is kept. A password is used for the one calculation it
+#     was given for and dropped; it is not stored, not even in Limen's vault.

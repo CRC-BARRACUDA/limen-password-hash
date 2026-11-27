@@ -1,0 +1,27 @@
+# Standalone package (it lives inside the Limen repo tree but is its own module).
+[workspace]
+
+[package]
+name = "password-hash-module"
+version = "0.1.0"
+edition = "2021"
+description = "Says how a stored password hash was made, checks a password against it, and makes new ones — Argon2, scrypt, bcrypt, PBKDF2, yescrypt and the older crypt formats."
+repository = "https://github.com/CRC-BARRACUDA/limen-password-hash"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "password_hash"
+crate-type = ["cdylib"]
+
+[dependencies]
+limen-sdk-rust = { git = "https://github.com/CRC-BARRACUDA/Limen.git" }
+argon2 = "0.5"
+scrypt = "0.11"
+pbkdf2 = { version = "0.12", features = ["simple"] }
+yescrypt = "0.1"
+pwhash = "1"
+md4 = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+base64 = "0.22"
+rand_core = { version = "0.6", features = ["getrandom"] }
